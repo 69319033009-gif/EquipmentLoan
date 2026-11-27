@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "ลงทะเบียนสำเร็จ";
+    var name = ViewData["Name"] as string;
+}
+
+<div class="card border-success shadow-sm mx-auto mt-4" style="max-width: 32rem;">
+    <div class="card-body text-center">
+        <h2 class="card-title text-success">ลงทะเบียนสำเร็จ</h2>
+        @if (!string.IsNullOrWhiteSpace(name))
+        {
+            <p class="card-text fs-5">ยินดีต้อนรับ คุณ<strong>@name</strong></p>
+        }
+        <p class="text-muted">ข้อมูลผู้ยืมถูกบันทึกเรียบร้อยแล้ว</p>
+        <a asp-action="Register" class="btn btn-outline-success">ลงทะเบียนผู้ยืมคนต่อไป</a>
+        <a asp-controller="Equipment" asp-action="Cards" class="btn btn-success">ไปหน้ารายการอุปกรณ์</a>
+    </div>
+</div>
