@@ -1,16 +1,26 @@
 ﻿@model EquipmentLoan.Models.Equipment
 
-<div class="col">
-    <div class="card h-100 shadow-sm">
-        <div class="card-body">
-            <h5 class="card-title">@Model.Name</h5>
-            <p class="card-text text-muted">@Model.CategoryName</p>
-            <span class="badge @(Model.IsAvailable ? "bg-success" : "bg-danger")">
-                @(Model.IsAvailable ? "ว่าง" : "ถูกยืม")
-            </span>
-        </div>
-        <div class="card-footer bg-transparent">
-            <a asp-controller="Equipment" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary">ดูรายละเอียด</a>
-        </div>
+<div class="card h-100 shadow-sm" style="--bs-card-bg: #fff5f8; --bs-card-border-color: #f8bbd0; --bs-card-cap-bg: #fce4ec; --bs-card-cap-color: #ad1457;">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="small fw-semibold">รหัส #@Model.Id</span>
+        @if (Model.IsAvailable)
+        {
+            <span class="badge rounded-pill text-bg-success">ว่าง</span>
+        }
+        else
+        {
+            <span class="badge rounded-pill text-bg-danger">ถูกยืม</span>
+        }
+    </div>
+    <div class="card-body">
+        <h5 class="card-title text-dark">@Model.Name</h5>
+        <p class="card-text text-body-secondary mb-0">หมวดหมู่: @Model.CategoryName</p>
+    </div>
+    <div class="card-footer">
+        <a asp-controller="Equipment" asp-action="Details" asp-route-id="@Model.Id"
+           class="btn btn-sm"
+           style="--bs-btn-color: #c2185b; --bs-btn-border-color: #f48fb1; --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #ec407a; --bs-btn-hover-border-color: #ec407a;">
+            ดูรายละเอียด
+        </a>
     </div>
 </div>
