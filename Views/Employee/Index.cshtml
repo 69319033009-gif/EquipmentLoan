@@ -1,0 +1,44 @@
+﻿@model EquipmentLoan.ViewModels.EmployeeListViewModel
+@{
+    ViewData["Title"] = "รายชื่อพนักงาน";
+}
+
+<div class="alert alert-info">
+    ข้อมูล ณ วันที่ @DateTime.Now.ToString("dd/MM/yyyy")
+</div>
+
+<h2>@ViewData["Title"]</h2>
+<p>ปฏิบัติงาน @Model.ActiveCount รายการ | ลาพัก/ไม่ปฏิบัติงาน @Model.InactiveCount รายการ</p>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>รหัสพนักงาน</th>
+            <th>ชื่อ–สกุล</th>
+            <th>แผนก</th>
+            <th>ตำแหน่ง</th>
+            <th>สถานะ</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model.Items)
+        {
+            <tr>
+                <td>@emp.EmployeeCode</td>
+                <td>@emp.FullName</td>
+                <td>@emp.Department</td>
+                <td>@emp.Position</td>
+                <td>
+                    @if (emp.IsActive)
+                    {
+                        <span class="badge bg-success">ปฏิบัติงาน</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">ไม่ปฏิบัติงาน</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
